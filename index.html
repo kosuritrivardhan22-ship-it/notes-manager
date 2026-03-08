@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Symphony Notes | Premium Manager</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- FullCalendar -->
+    <link href='https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.css' rel='stylesheet' />
+    <script src='https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.js'></script>
+</head>
+<body>
+
+    <h1>SYMPHONY NOTES</h1>
+
+    <!-- Category Sidebar -->
+    <div class="sidebar">
+        <button class="secondary icon-btn" title="All Notes" onclick="filterByCategory('All')">📂</button>
+        <button class="secondary icon-btn" title="Personal" onclick="filterByCategory('Personal')">🏠</button>
+        <button class="secondary icon-btn" title="Work" onclick="filterByCategory('Work')">💼</button>
+        <button class="secondary icon-btn" title="Ideas" onclick="filterByCategory('Ideas')">💡</button>
+        <button class="secondary icon-btn" title="Archive" onclick="showArchived()">📦</button>
+    </div>
+
+    <div class="container">
+        <!-- Dashboard Section -->
+        <div id="homepage" class="section active">
+            <div class="glass-card dash-item">
+                <h2>Welcome back!</h2>
+                <div class="dashboard-grid">
+                    <div class="dash-item">
+                        <div class="dash-number" id="totalNotesCount">0</div>
+                        <div class="text-secondary">Total Notes</div>
+                    </div>
+                    <div class="dash-item">
+                        <div class="dash-number" id="activeRemindersCount">0</div>
+                        <div class="text-secondary">Active Reminders</div>
+                    </div>
+                </div>
+                <div class="feature-grid">
+                    <button class="feature-btn glass-card" onclick="showSection('notes')">
+                        <span>📝</span>
+                        <span>Create Note</span>
+                    </button>
+                    <button class="feature-btn glass-card" onclick="showSection('reminders')">
+                        <span>⏰</span>
+                        <span>Reminders</span>
+                    </button>
+                    <button class="feature-btn glass-card" onclick="showSection('calendar')">
+                        <span>📅</span>
+                        <span>Calendar</span>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="glass-card" style="margin-top: 30px; text-align: center;">
+                <p id="homepageQuoteText" style="font-style: italic; font-size: 1.2em;">"The best way to predict the future is to create it."</p>
+                <small id="homepageQuoteAuthor" class="text-secondary">- Peter Drucker</small>
+            </div>
+        </div>
+
+        <!-- Notes Section -->
+        <div id="notes" class="section">
+            <button class="secondary" onclick="showSection('homepage')">← Back Home</button>
+            <div class="glass-card form" style="margin-top: 20px;">
+                <input type="text" id="noteTitle" placeholder="Note Title...">
+                <textarea id="noteContent" placeholder="Start typing... Try: 'Remind me tomorrow at 5pm'" oninput="handleSmartReminderDetection()"></textarea>
+                
+                <div id="smartReminderFeedback" style="display: none; padding: 10px; background: rgba(0, 210, 255, 0.1); border-radius: 8px; font-size: 0.9em; color: var(--accent-cyan);">
+                    ✨ Auto-reminder detected for: <span id="detectedTimeText"></span>
+                </div>
+
+                <div style="display: flex; gap: 10px;">
+                    <select id="noteCategory" style="flex: 1;">
+                        <option value="General">General</option>
+                        <option value="Personal">Personal</option>
+                        <option value="Work">Work</option>
+                        <option value="Ideas">Ideas</option>
+                    </select>
+                    <select id="notePriority" style="flex: 1;">
+                        <option value="low">Low Priority</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="high">High Priority</option>
+                    </select>
+                </div>
+                <input type="datetime-local" id="manualReminderTime" title="Set a manual reminder">
+                <button onclick="addNote()">Save to Cloud</button>
+            </div>
+
+            <div style="margin-top: 40px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; flex-wrap: wrap; gap: 15px;">
+                    <h3 style="margin: 0;">Library</h3>
+                    <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                        <input type="text" id="searchField" placeholder="Search entries..." oninput="fetchNotes()" style="min-width: 250px;">
+                        <select id="sortControl" onchange="fetchNotes()">
+                            <option value="newest">Latest First</option>
+                            <option value="oldest">Historical</option>
+                            <option value="priority">Priority Order</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="notes-list" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px;">
+                    <!-- Notes loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Reminders Section -->
+        <div id="reminders" class="section">
+            <button class="secondary" onclick="showSection('homepage')">← Back Home</button>
+            <h2 style="margin-top: 20px;">Active Reminders</h2>
+            <div id="active-reminders-list" style="margin-top: 20px;">
+                <!-- Reminders list here -->
+            </div>
+        </div>
+
+        <!-- Calendar Section -->
+        <div id="calendar" class="section">
+            <button class="secondary" onclick="showSection('homepage')">← Back Home</button>
+            <div class="glass-card" style="margin-top: 20px;">
+                <div id="calendar-el"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+/div>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Notes Manager</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app-container">
+    <div class="sidebar">
+        <h2>Notes Manager</h2>
+        <button onclick="showAddForm()">Quick Add Note</button>
+        <button onclick="showDashboard()">Dashboard</button>
+        <button onclick="showAllNotes()">All Notes</button>
+        <div id="all-notes-options" class="sub-options">
+            <button onclick="showArchivedNotes()">View Archived</button>
+        </div>
+        <div class="sidebar-section">
+            <h3>Categories</h3>
+            <button class="category-btn work" onclick="filterByCategory('Work')">Work</button>
+            <button class="category-btn personal" onclick="filterByCategory('Personal')">Personal</button>
+            <button class="category-btn ideas" onclick="filterByCategory('Ideas')">Ideas</button>
+            <button class="category-btn reminders" onclick="filterByCategory('Reminders')">Reminders</button>
+        </div>
+        <div class="sidebar-section">
+            <h3>Quick Actions</h3>
+            <button onclick="exportNotes()">Export Notes</button>
+            <button onclick="clearCompleted()">Clear Overdue</button>
+        </div>
+        <div class="sidebar-section">
+            <h3>Settings</h3>
+            <label>Theme: <select id="themeSelect" onchange="changeTheme()">
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+            </select></label>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div id="dashboard" class="content-section">
+            <h2>Dashboard</h2>
+            <div class="stats">
+                <div class="stat">Total Notes: <span id="totalNotes">0</span></div>
+            </div>
+            <div class="category-stats" id="categoryStats"></div>
+        </div>
+
+        <div id="add-form" class="content-section">
+            <h2>Add New Note</h2>
+            <div class="form">
+                <input id="title" placeholder="Note Title" type="text">
+                <textarea id="content" placeholder="Note Content"></textarea>
+                <select id="category">
+                    <option value="General">General</option>
+                    <option value="Work">Work</option>
+                    <option value="Personal">Personal</option>
+                    <option value="Ideas">Ideas</option>
+                    <option value="Reminders">Reminders</option>
+                </select>
+                <input id="dueDate" type="datetime-local" placeholder="Due Date">
+                <label><input id="reminder" type="checkbox"> Set Reminder</label>
+                <div id="subtasks">
+                    <button onclick="addSubtask()">Add Subtask</button>
+                </div>
+                <button onclick="addNote()">Add Note</button>
+            </div>
+        </div>
+
+        <div id="notes-section" class="content-section">
+            <h2>My Notes</h2>
+            <div class="filters">
+                <input id="search" placeholder="Search notes..." oninput="filterNotes()">
+                <select id="filterCategory" onchange="filterNotes()">
+                    <option value="">All Categories</option>
+                    <option value="General">General</option>
+                    <option value="Work">Work</option>
+                    <option value="Personal">Personal</option>
+                    <option value="Ideas">Ideas</option>
+                    <option value="Reminders">Reminders</option>
+                </select>
+            </div>
+            <div id="notes"></div>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
